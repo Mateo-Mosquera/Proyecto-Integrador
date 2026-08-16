@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Billetera - Gestión de Gastos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+<body class="bg-[#0f1523] text-white font-sans antialiased overflow-hidden">
+
+    <div class="flex h-screen w-full">
+        <!-- 1. BARRA LATERAL (SIDEBAR) -->
+        <aside class="hidden md:flex flex-col w-64 bg-[#151c2c] border-r border-gray-800 h-full">
+            <div class="flex items-center gap-3 p-6">
+                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"></path></svg>
+                </div>
+                <span class="text-xl font-bold tracking-wide">Mis Gastos</span>
+            </div>
+            <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+                <!-- Link Inactivo (Inicio) -->
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span class="font-medium">Inicio</span>
+                </a>
+                <!-- Link ACTIVO (Billetera) -->
+                <a href="billetera.html" class="flex items-center gap-3 px-4 py-3 bg-blue-600/20 text-blue-500 rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    <span class="font-medium">Billetera</span>
+                </a>
+                <!-- Resto de links inactivos -->
+                <a href="estadisticas.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                    <span class="font-medium">Estadísticas</span>
+                </a>
+                <a href="calendario.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span class="font-medium">Calendario</span>
+                </a>
+                <a href="transacciones.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    <span class="font-medium">Transacciones</span>
+                </a>
+            </nav>
+        </aside>
+        <!-- 2. ÁREA PRINCIPAL (Billetera) -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden">
+            
+            <header class="flex justify-between items-center p-6 lg:px-8 shrink-0">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Mis Cuentas</h1>
+                    <p class="text-sm text-gray-400 mt-1">Gestiona tu liquidez y balances.</p>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Botón primario para añadir una cuenta nueva -->
+                    <button id="btn_add_cuenta_header" class="hidden md:flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-lg shadow-blue-500/30">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Añadir Cuenta
+                    </button>
+                    <img id="img_perfil" class="w-10 h-10 rounded-full border border-gray-700 cursor-pointer object-cover" src="/docs/images/people/profile-picture-3.jpg" alt="Perfil">
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 lg:px-8 pb-24">
+                
+                <!-- SECCIÓN 1: Total y Tarjetas -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <p class="text-gray-400 text-sm font-medium">Patrimonio Disponible</p>
+                            <!-- ID para el total sumado de todas las cuentas -->
+                            <h2 id="valor_total_billetera" class="text-4xl font-bold text-white mt-1">$2,450.00</h2>
+                        </div>
+                    </div>
+
+                    <!-- Grid de Cuentas (Estilo Tarjetas) -->
+                    <div id="contenedor_tarjetas_cuentas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Tarjeta 1: Banco Principal -->
+                        <div class="bg-gradient-to-br from-blue-900 to-[#101b3b] p-6 rounded-2xl border border-blue-800/50 shadow-lg relative overflow-hidden group cursor-pointer transition hover:border-blue-500">
+                            <!-- Decoración de fondo -->
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-blue-500/10 blur-2xl"></div>
+                            
+                            <div class="flex justify-between items-start mb-8 relative z-10">
+                                <div>
+                                    <p class="text-blue-300 text-xs font-semibold tracking-wider uppercase">Cuenta Bancaria</p>
+                                    <h3 class="text-white font-medium mt-1">Banco Pichincha</h3>
+                                </div>
+                                <svg class="w-8 h-8 text-blue-400 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                            </div>
+                            <div class="relative z-10">
+                                <p class="text-white text-3xl font-bold">$1,200.00</p>
+                                <p class="text-blue-400 text-sm mt-1">**** **** **** 4092</p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2: Efectivo -->
+                        <div class="bg-gradient-to-br from-[#12231e] to-[#0a1411] p-6 rounded-2xl border border-green-900/50 shadow-lg relative overflow-hidden group cursor-pointer transition hover:border-green-500">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-green-500/10 blur-2xl"></div>
+                            
+                            <div class="flex justify-between items-start mb-8 relative z-10">
+                                <div>
+                                    <p class="text-green-400 text-xs font-semibold tracking-wider uppercase">Físico</p>
+                                    <h3 class="text-white font-medium mt-1">Efectivo (Billetera)</h3>
+                                </div>
+                                <svg class="w-8 h-8 text-green-500 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            </div>
+                            <div class="relative z-10">
+                                <p class="text-white text-3xl font-bold">$450.00</p>
+                                <p class="text-green-500/70 text-sm mt-1">Sin número de cuenta</p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3: Negocio / Proyectos -->
+                        <div class="bg-gradient-to-br from-purple-900/50 to-[#151c2c] p-6 rounded-2xl border border-purple-800/50 shadow-lg relative overflow-hidden group cursor-pointer transition hover:border-purple-500">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-purple-500/10 blur-2xl"></div>
+                            
+                            <div class="flex justify-between items-start mb-8 relative z-10">
+                                <div>
+                                    <p class="text-purple-300 text-xs font-semibold tracking-wider uppercase">Caja Negocio</p>
+                                    <h3 class="text-white font-medium mt-1">SEVEN TATTOO / ARKENSTYLE</h3>
+                                </div>
+                                <svg class="w-8 h-8 text-purple-400 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="relative z-10">
+                                <p class="text-white text-3xl font-bold">$800.00</p>
+                                <p class="text-purple-400 text-sm mt-1">Fondo de reinversión</p>
+                            </div>
+                        </div>
+
+                        <!-- Botón para añadir cuenta (Versión Tarjeta) -->
+                        <button id="tarjeta_add_cuenta" class="flex flex-col items-center justify-center bg-[#151c2c] border-2 border-dashed border-gray-700 hover:border-blue-500 hover:bg-[#1a2333] transition rounded-2xl p-6 min-h-[160px]">
+                            <div class="w-10 h-10 bg-[#0f1523] rounded-full flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </div>
+                            <span class="text-gray-400 font-medium">Añadir nueva cuenta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Historial de la Billetera -->
+                <div class="bg-[#151c2c] rounded-2xl p-6 border border-gray-800">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold text-white">Historial de Transferencias y Movimientos</h3>
+                        
+                        <div class="flex gap-2">
+                            <!-- ID para filtrar movimientos por cuenta específica -->
+                            <select id="filtro_cuenta_movimientos" class="text-sm bg-[#0f1523] border border-gray-700 px-3 py-2 rounded-lg text-gray-300 hover:text-white transition">
+                                <option value="todas">Todas las cuentas</option>
+                                <option value="banco">Banco Pichincha</option>
+                                <option value="efectivo">Efectivo</option>
+                                <option value="negocio">Caja Negocio</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ID para la tabla/lista de movimientos -->
+                    <div class="overflow-x-auto">
+                        <table id="tabla_movimientos_cuentas" class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-gray-500 uppercase bg-[#0f1523] rounded-lg">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3 rounded-l-lg">Descripción</th>
+                                    <th scope="col" class="px-4 py-3">Categoría</th>
+                                    <th scope="col" class="px-4 py-3">Cuenta Afectada</th>
+                                    <th scope="col" class="px-4 py-3 text-right">Monto</th>
+                                    <th scope="col" class="px-4 py-3 rounded-r-lg text-center">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Movimiento 1 -->
+                                <tr class="border-b border-gray-800 hover:bg-[#1a2333] transition">
+                                    <td class="px-4 py-4 font-medium text-white flex items-center gap-3">
+                                        <div class="p-2 bg-blue-900/30 rounded-lg text-blue-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg></div>
+                                        Transferencia a Efectivo
+                                    </td>
+                                    <td class="px-4 py-4">Retiro en Cajero</td>
+                                    <td class="px-4 py-4 text-gray-300">Banco Pichincha → Efectivo</td>
+                                    <td class="px-4 py-4 text-right text-gray-300">$40.00</td>
+                                    <td class="px-4 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-white"><svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg></button>
+                                    </td>
+                                </tr>
+                                <!-- Movimiento 2 -->
+                                <tr class="border-b border-gray-800 hover:bg-[#1a2333] transition">
+                                    <td class="px-4 py-4 font-medium text-white flex items-center gap-3">
+                                        <div class="p-2 bg-green-900/30 rounded-lg text-green-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></div>
+                                        Venta Drop 001 ARKENSTYLE
+                                    </td>
+                                    <td class="px-4 py-4">Ingreso Negocio</td>
+                                    <td class="px-4 py-4 text-gray-300">Caja Negocio</td>
+                                    <td class="px-4 py-4 text-right text-green-400">+$120.00</td>
+                                    <td class="px-4 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-white"><svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg></button>
+                                    </td>
+                                </tr>
+                                 <!-- Movimiento 3 -->
+                                 <tr class="hover:bg-[#1a2333] transition">
+                                    <td class="px-4 py-4 font-medium text-white flex items-center gap-3">
+                                        <div class="p-2 bg-red-900/30 rounded-lg text-red-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></div>
+                                        Materiales SEVEN TATTOO
+                                    </td>
+                                    <td class="px-4 py-4">Gasto Insumos</td>
+                                    <td class="px-4 py-4 text-gray-300">Caja Negocio</td>
+                                    <td class="px-4 py-4 text-right text-red-400">-$45.00</td>
+                                    <td class="px-4 py-4 text-center">
+                                        <button class="text-gray-500 hover:text-white"><svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts (Flowbite) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+</body>
+</html>
