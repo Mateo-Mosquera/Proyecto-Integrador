@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendario - Mis Gastos</title>
+    <!-- Flowbite CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <!-- Estilos globales compilados -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-[#0f1523] text-white font-sans antialiased overflow-hidden">
+  
+  <div class="flex h-screen w-full">
+      
+      <!-- 1. BARRA LATERAL (SIDEBAR) -->
+      <aside class="hidden md:flex flex-col w-64 bg-[#151c2c] border-r border-gray-800 h-full shrink-0">
+          <!-- Logo -->
+          <div class="flex items-center gap-3 p-6">
+              <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shadow-md shadow-blue-500/30">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"></path></svg>
+              </div>
+              <span class="text-xl font-bold tracking-wide">Mis Gastos</span>
+          </div>
+
+          <!-- Menú de Navegación -->
+          <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+              <a href="../../index.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                  <span>Inicio</span>
+              </a>
+              <a href="billetera.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                  <span>Billetera</span>
+              </a>
+              <a href="estadisticas.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                  <span>Estadísticas</span>
+              </a>
+              <!-- Link ACTIVO (Calendario) -->
+              <a href="calendario.html" class="nav-link nav-link-active">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span>Calendario</span>
+              </a>
+              <a href="transacciones.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                  <span>Transacciones</span>
+              </a>
+          </nav>
+
+          <div class="p-4 mb-2">
+              <a href="configuracion.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span>Configuración</span>
+              </a>
+          </div>
+      </aside>
+
+      <!-- 2. ÁREA PRINCIPAL -->
+      <main class="flex-1 flex flex-col h-full overflow-hidden">
+          
+          <!-- Cabecera Superior -->
+          <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-6 lg:px-8 border-b border-gray-800/60 shrink-0 gap-4">
+              <div>
+                  <h1 class="text-2xl font-bold text-white tracking-tight">Calendario</h1>
+                  <p class="text-sm text-gray-400 mt-0.5">Visualiza tu liquidez y compromisos por fecha.</p>
+              </div>
+              
+              <!-- Navegación de Meses (JS TODO: Programar lógica de fechas) -->
+              <div class="flex items-center gap-4 bg-[#151c2c] p-1.5 rounded-xl border border-gray-700">
+                  <button id="btn_mes_anterior" class="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                  </button>
+                  <h2 id="mes_actual_texto" class="text-sm font-bold text-white w-32 text-center uppercase tracking-wider">Agosto 2026</h2>
+                  <button id="btn_mes_siguiente" class="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                  </button>
+              </div>
+          </header>
+
+          <!-- Contenedor Flex para Calendario y Panel Lateral -->
+          <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+              
+              <!-- 2.1 CUADRÍCULA DEL CALENDARIO -->
+              <section class="flex-1 p-6 lg:px-8 overflow-y-auto">
+                  <div id="contenedor_calendario" class="calendar-grid">
+                      <!-- Cabecera de días -->
+                      <div class="calendar-header-cell">LUN</div>
+                      <div class="calendar-header-cell">MAR</div>
+                      <div class="calendar-header-cell">MIÉ</div>
+                      <div class="calendar-header-cell">JUE</div>
+                      <div class="calendar-header-cell">VIE</div>
+                      <div class="calendar-header-cell text-blue-400">SÁB</div>
+                      <div class="calendar-header-cell text-rose-400">DOM</div>
+
+                      <!-- DÍAS GENERADOS POR JS (Ejemplo estático para maquetación) -->
+                      <!-- Días del mes anterior (Inactivos) -->
+                      <div class="calendar-day calendar-day-inactive"><span class="calendar-date-num">27</span></div>
+                      <div class="calendar-day calendar-day-inactive"><span class="calendar-date-num">28</span></div>
+                      <div class="calendar-day calendar-day-inactive"><span class="calendar-date-num">29</span></div>
+                      <div class="calendar-day calendar-day-inactive"><span class="calendar-date-num">30</span></div>
+                      <div class="calendar-day calendar-day-inactive"><span class="calendar-date-num">31</span></div>
+
+                      <!-- Días del mes actual -->
+                      <div class="calendar-day" data-fecha="2026-08-01">
+                          <span class="calendar-date-num text-blue-400">1</span>
+                          <!-- Ejemplo de ingresos (JS TODO: Inyectar divs según el array de transacciones) -->
+                          <div class="calendar-event calendar-event-income">+ $20.00 Promo Tattoos</div>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-02">
+                          <span class="calendar-date-num text-rose-400">2</span>
+                      </div>
+
+                      <div class="calendar-day" data-fecha="2026-08-03">
+                          <span class="calendar-date-num">3</span>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-04">
+                          <span class="calendar-date-num">4</span>
+                          <div class="calendar-event calendar-event-expense">- $15.00 Materiales ArkenStyle</div>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-05">
+                          <span class="calendar-date-num">5</span>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-06">
+                          <span class="calendar-date-num">6</span>
+                      </div>
+                      
+                      <!-- Día Seleccionado / Activo -->
+                      <div class="calendar-day calendar-day-active" data-fecha="2026-08-07">
+                          <span class="calendar-date-num">7</span>
+                          <div class="calendar-event calendar-event-expense">- $10.00 Transporte U</div>
+                          <div class="calendar-event calendar-event-income">+ $45.00 Mini Tattoos</div>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-08">
+                          <span class="calendar-date-num text-blue-400">8</span>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-09">
+                          <span class="calendar-date-num text-rose-400">9</span>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-10">
+                          <span class="calendar-date-num">10</span>
+                      </div>
+                      
+                      <div class="calendar-day" data-fecha="2026-08-11">
+                          <span class="calendar-date-num">11</span>
+                      </div>
+
+                      <div class="calendar-day" data-fecha="2026-08-12">
+                          <span class="calendar-date-num">12</span>
+                          <div class="calendar-event calendar-event-income">+ $180.00 Venta Drop 001</div>
+                      </div>
+
+                      <div class="calendar-day" data-fecha="2026-08-13">
+                          <span class="calendar-date-num">13</span>
+                      </div>
+
+                      <div class="calendar-day" data-fecha="2026-08-14">
+                          <span class="calendar-date-num">14</span>
+                      </div>
+
+                      <!-- Día Actual (Hoy) -->
+                      <div class="calendar-day" data-fecha="2026-08-15">
+                          <span class="calendar-date-num text-blue-400">15</span>
+                      </div>
+
+                      <div class="calendar-day" data-fecha="2026-08-16">
+                          <span class="calendar-date-num calendar-date-today">16</span>
+                          <div class="calendar-event calendar-event-expense">- $22.50 Supermercado</div>
+                      </div>
+
+                      <!-- Resto del mes (Simplificado para el mockup) -->
+                      <!-- JS generará estos dinámicamente -->
+                      <div class="calendar-day" data-fecha="2026-08-17"><span class="calendar-date-num">17</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-18"><span class="calendar-date-num">18</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-19"><span class="calendar-date-num">19</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-20"><span class="calendar-date-num">20</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-21"><span class="calendar-date-num">21</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-22"><span class="calendar-date-num text-blue-400">22</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-23"><span class="calendar-date-num text-rose-400">23</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-24"><span class="calendar-date-num">24</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-25"><span class="calendar-date-num">25</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-26"><span class="calendar-date-num">26</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-27"><span class="calendar-date-num">27</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-28"><span class="calendar-date-num">28</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-29"><span class="calendar-date-num text-blue-400">29</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-30"><span class="calendar-date-num text-rose-400">30</span></div>
+                      <div class="calendar-day" data-fecha="2026-08-31"><span class="calendar-date-num">31</span></div>
+                  </div>
+              </section>
+
+              <!-- 2.2 PANEL LATERAL (DETALLES DEL DÍA) -->
+              <aside class="w-full lg:w-80 bg-[#151c2c] border-l border-gray-800 flex flex-col h-[50vh] lg:h-auto shrink-0">
+                  <div class="p-6 border-b border-gray-800">
+                      <h3 class="text-sm font-medium text-gray-400">Detalles del día</h3>
+                      <!-- JS TODO: Actualizar esta fecha al hacer clic en un .calendar-day -->
+                      <h2 id="detalle_fecha_seleccionada" class="text-xl font-bold text-white mt-1">Viernes, 7 de Agosto</h2>
+                      
+                      <div class="flex gap-4 mt-4">
+                          <div>
+                              <p class="text-[10px] text-gray-500 uppercase">Ingresos</p>
+                              <p id="detalle_total_ingresos" class="text-sm font-bold text-emerald-400">+$45.00</p>
+                          </div>
+                          <div>
+                              <p class="text-[10px] text-gray-500 uppercase">Gastos</p>
+                              <p id="detalle_total_gastos" class="text-sm font-bold text-rose-400">-$10.00</p>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Lista de transacciones del día seleccionado -->
+                  <div class="flex-1 overflow-y-auto p-4">
+                      <!-- JS TODO: Renderizar `li` basados en el array de transacciones de la fecha seleccionada -->
+                      <ul id="lista_transacciones_dia" class="space-y-3">
+                          
+                          <!-- Item Gasto -->
+                          <li class="bg-[#0f1523] p-3 rounded-xl border border-gray-800 flex justify-between items-center group transition hover:border-gray-600">
+                              <div class="flex items-center gap-3">
+                                  <div class="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
+                                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6"></path></svg>
+                                  </div>
+                                  <div>
+                                      <p class="text-sm font-medium text-white">Transporte U</p>
+                                      <p class="text-[10px] text-gray-500">Efectivo • 08:30 AM</p>
+                                  </div>
+                              </div>
+                              <span class="text-sm font-bold text-rose-400">-$10.00</span>
+                          </li>
+
+                          <!-- Item Ingreso -->
+                          <li class="bg-[#0f1523] p-3 rounded-xl border border-gray-800 flex justify-between items-center group transition hover:border-gray-600">
+                              <div class="flex items-center gap-3">
+                                  <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                  </div>
+                                  <div>
+                                      <p class="text-sm font-medium text-white">Mini Tattoos</p>
+                                      <p class="text-[10px] text-gray-500">Caja Negocio • 16:00 PM</p>
+                                  </div>
+                              </div>
+                              <span class="text-sm font-bold text-emerald-400">+$45.00</span>
+                          </li>
+
+                      </ul>
+
+                      <!-- Estado vacío (Ocultar con JS si hay transacciones) -->
+                      <div id="estado_vacio_dia" class="hidden flex-col items-center justify-center h-32 text-center">
+                          <svg class="w-8 h-8 text-gray-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                          <p class="text-sm text-gray-400">No hay movimientos registrados.</p>
+                      </div>
+                  </div>
+
+                  <!-- Botón de acción rápida -->
+                  <div class="p-6 border-t border-gray-800 bg-[#151c2c]">
+                      <button id="btn_add_transaccion_fecha" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl text-sm font-medium transition shadow-lg shadow-blue-500/20">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                          Añadir Movimiento
+                      </button>
+                  </div>
+              </aside>
+          </div>
+      </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+</body>
+</html>

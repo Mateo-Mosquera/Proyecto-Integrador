@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transacciones - Mis Gastos</title>
+    
+    <!-- Flowbite y Estilos base -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0f1523] text-white font-sans antialiased overflow-hidden">
+  
+  <div class="flex h-screen w-full">
+      
+      <!-- 1. BARRA LATERAL (SIDEBAR) -->
+      <aside class="hidden md:flex flex-col w-64 bg-[#151c2c] border-r border-gray-800 h-full shrink-0">
+          <div class="flex items-center gap-3 p-6">
+              <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shadow-md shadow-blue-500/30">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"></path></svg>
+              </div>
+              <span class="text-xl font-bold tracking-wide">Mis Gastos</span>
+          </div>
+
+          <!-- Menú de Navegación -->
+          <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+              <a href="../../index.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                  <span>Inicio</span>
+              </a>
+              <a href="billetera.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                  <span>Billetera</span>
+              </a>
+              <a href="estadisticas.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                  <span>Estadísticas</span>
+              </a>
+              <a href="calendario.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span>Calendario</span>
+              </a>
+              <!-- Link ACTIVO -->
+              <a href="transacciones.html" class="nav-link nav-link-active">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                  <span>Transacciones</span>
+              </a>
+          </nav>
+
+          <div class="p-4 mb-2">
+              <a href="configuracion.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span>Configuración</span>
+              </a>
+          </div>
+      </aside>
+
+      <!-- 2. ÁREA PRINCIPAL -->
+      <main class="flex-1 flex flex-col h-full overflow-hidden">
+          
+          <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-6 lg:px-8 border-b border-gray-800/60 shrink-0 gap-4">
+              <div>
+                  <h1 class="text-2xl font-bold text-white tracking-tight">Gestión de Transacciones</h1>
+                  <p class="text-sm text-gray-400 mt-0.5">Registra, edita y filtra tu historial de movimientos.</p>
+              </div>
+          </header>
+
+          <!-- Layout dividido: Formulario (Izq) y Tabla (Der) -->
+          <!-- FIX: En móvil hace scroll toda la página, en LG se divide -->
+          <div class="flex-1 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
+              
+              <!-- SECCIÓN IZQUIERDA: Formulario de Registro -->
+              <!-- FIX: lg:h-full y lg:overflow-y-auto para scroll independiente en PC -->
+              <section class="w-full lg:w-[400px] border-b lg:border-b-0 lg:border-r border-gray-800/60 bg-[#151c2c] p-6 lg:p-8 shrink-0 lg:h-full lg:overflow-y-auto">
+                  <h3 class="text-lg font-semibold text-white mb-6">Nuevo Movimiento</h3>
+                  
+                  <form id="form_registro_transaccion" class="space-y-5" novalidate>
+                      <!-- ... (El resto de tus inputs de transacciones se quedan exactamente igual) ... -->
+                  
+                  <!-- JS TODO: Escuchar el evento 'submit' de este formulario para validar y procesar -->
+                  <form id="form_registro_transaccion" class="space-y-5" novalidate>
+                      
+                      <!-- Tipo de Transacción (Radio buttons) -->
+                      <div>
+                          <label class="block mb-2 text-sm font-medium text-gray-300">Tipo de Movimiento *</label>
+                          <div class="grid grid-cols-2 gap-3">
+                              <label class="flex items-center gap-2 p-3 border border-gray-700 rounded-lg cursor-pointer hover:bg-gray-800 transition">
+                                  <input type="radio" name="tipo_transaccion" value="gasto" id="radio_tipo_gasto" class="w-4 h-4 text-rose-500 bg-gray-900 border-gray-700 focus:ring-rose-500" checked>
+                                  <span class="text-sm font-medium text-white">Gasto</span>
+                              </label>
+                              <label class="flex items-center gap-2 p-3 border border-gray-700 rounded-lg cursor-pointer hover:bg-gray-800 transition">
+                                  <input type="radio" name="tipo_transaccion" value="ingreso" id="radio_tipo_ingreso" class="w-4 h-4 text-emerald-500 bg-gray-900 border-gray-700 focus:ring-emerald-500">
+                                  <span class="text-sm font-medium text-white">Ingreso</span>
+                              </label>
+                          </div>
+                      </div>
+
+                      <!-- Monto -->
+                      <div>
+                          <label for="input_monto" class="block mb-2 text-sm font-medium text-gray-300">Monto ($) *</label>
+                          <div class="relative">
+                              <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                  <span class="text-gray-500 font-medium">$</span>
+                              </div>
+                              <!-- Atributos min="0" requeridos para la lógica matemática -->
+                              <input type="number" id="input_monto" class="input_formulario pl-8" placeholder="0.00" min="0.01" step="0.01" required>
+                          </div>
+                          <!-- Contenedor para el error (JS le añadirá .mensaje_error_visible si falla) -->
+                          <p id="error_monto" class="mensaje_error">El monto debe ser mayor a 0.</p>
+                      </div>
+
+                      <!-- Fecha -->
+                      <div>
+                          <label for="input_fecha" class="block mb-2 text-sm font-medium text-gray-300">Fecha *</label>
+                          <input type="date" id="input_fecha" class="input_formulario" required>
+                          <p id="error_fecha" class="mensaje_error">Por favor selecciona una fecha válida.</p>
+                      </div>
+
+                      <!-- Categoría -->
+                      <div>
+                          <label for="select_categoria" class="block mb-2 text-sm font-medium text-gray-300">Categoría *</label>
+                          <select id="select_categoria" class="input_formulario" required>
+                              <option value="" disabled selected>Selecciona una categoría</option>
+                              <option value="alimentacion">Alimentación</option>
+                              <option value="transporte">Transporte</option>
+                              <option value="negocio">Insumos y Negocio</option>
+                              <option value="ventas">Ventas de Mercadería</option>
+                              <option value="servicios">Servicios de Arte</option>
+                              <option value="ocio">Ocio y Entretenimiento</option>
+                          </select>
+                          <p id="error_categoria" class="mensaje_error">Debes seleccionar una categoría.</p>
+                      </div>
+
+                      <!-- Cuenta -->
+                      <div>
+                          <label for="select_cuenta" class="block mb-2 text-sm font-medium text-gray-300">Cuenta de Origen/Destino *</label>
+                          <select id="select_cuenta" class="input_formulario" required>
+                              <option value="banco_pichincha">Banco Pichincha (**** 4092)</option>
+                              <option value="efectivo">Efectivo</option>
+                              <option value="caja_negocio">Caja Negocio</option>
+                          </select>
+                      </div>
+
+                      <!-- Descripción -->
+                      <div>
+                          <label for="input_descripcion" class="block mb-2 text-sm font-medium text-gray-300">Descripción (Opcional)</label>
+                          <input type="text" id="input_descripcion" class="input_formulario" placeholder="Ej. Suscripción Netflix..." maxlength="100">
+                      </div>
+
+                      <!-- Botón de Submit -->
+                      <button type="submit" id="btn_guardar_transaccion" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/50 font-medium rounded-lg text-sm px-5 py-3 text-center transition shadow-lg shadow-blue-500/20 mt-4">
+                          Guardar Transacción
+                      </button>
+                  </form>
+              </section>
+
+              <!-- SECCIÓN DERECHA: Tabla e Historial -->
+                <section class="flex-1 bg-[#0f1523] flex flex-col lg:h-full lg:overflow-hidden min-h-[500px]">                  
+                  <!-- Barra de herramientas (Buscador y Filtros) -->
+                  <div class="p-6 border-b border-gray-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                      <!-- Buscador -->
+                      <div class="relative w-full sm:w-80">
+                          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                          </div>
+                          <!-- JS TODO: Implementar evento 'input' para filtrar la tabla dinámicamente -->
+                          <input type="text" id="input_buscar_historial" class="bg-[#151c2c] border border-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2" placeholder="Buscar por descripción...">
+                      </div>
+                      
+                      <!-- Filtros -->
+                      <div class="flex items-center gap-3 w-full sm:w-auto">
+                          <select id="select_filtro_mes_historial" class="bg-[#151c2c] border border-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2">
+                              <option value="todos">Todos los meses</option>
+                              <option value="08-2026" selected>Agosto 2026</option>
+                              <option value="07-2026">Julio 2026</option>
+                          </select>
+                      </div>
+                  </div>
+
+                  <!-- Contenedor de la Tabla -->
+                  <div class="flex-1 overflow-auto p-6">
+                      <table class="w-full text-sm text-left text-gray-400">
+                          <thead class="text-xs text-gray-500 uppercase bg-[#151c2c] rounded-lg sticky top-0 z-10 shadow-md">
+                              <tr>
+                                  <th scope="col" class="px-4 py-3 rounded-l-lg">Fecha</th>
+                                  <th scope="col" class="px-4 py-3">Descripción</th>
+                                  <th scope="col" class="px-4 py-3 hidden md:table-cell">Categoría</th>
+                                  <th scope="col" class="px-4 py-3 hidden sm:table-cell">Cuenta</th>
+                                  <th scope="col" class="px-4 py-3 text-right">Monto</th>
+                                  <th scope="col" class="px-4 py-3 rounded-r-lg text-center">Acciones</th>
+                              </tr>
+                          </thead>
+                          <!-- JS TODO: El array de objetos de transacciones debe renderizarse aquí -->
+                          <tbody id="cuerpo_tabla_historial" class="divide-y divide-gray-800">
+                              
+                              <!-- Fila 1 (Ingreso) -->
+                              <tr class="fila_transaccion">
+                                  <td class="px-4 py-4 whitespace-nowrap">16 Ago, 2026</td>
+                                  <td class="px-4 py-4 font-medium text-white">Venta Hoodie Oversize ArkenStyle</td>
+                                  <td class="px-4 py-4 hidden md:table-cell">
+                                      <span class="bg-blue-900/40 text-blue-400 text-xs px-2 py-1 rounded">Ventas de Mercadería</span>
+                                  </td>
+                                  <td class="px-4 py-4 hidden sm:table-cell">Banco Pichincha</td>
+                                  <td class="px-4 py-4 text-right font-bold text-emerald-400">+$60.00</td>
+                                  <td class="px-4 py-4 text-center">
+                                      <!-- Botón Eliminar -->
+                                      <button class="text-gray-500 hover:text-rose-500 transition" id="btn_eliminar_tx_1">
+                                          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                      </button>
+                                  </td>
+                              </tr>
+
+                              <!-- Fila 2 (Gasto) -->
+                              <tr class="fila_transaccion">
+                                  <td class="px-4 py-4 whitespace-nowrap">15 Ago, 2026</td>
+                                  <td class="px-4 py-4 font-medium text-white">Insumos y agujas SEVEN TATTOO</td>
+                                  <td class="px-4 py-4 hidden md:table-cell">
+                                      <span class="bg-purple-900/40 text-purple-400 text-xs px-2 py-1 rounded">Insumos y Negocio</span>
+                                  </td>
+                                  <td class="px-4 py-4 hidden sm:table-cell">Caja Negocio</td>
+                                  <td class="px-4 py-4 text-right font-bold text-rose-400">-$45.00</td>
+                                  <td class="px-4 py-4 text-center">
+                                      <button class="text-gray-500 hover:text-rose-500 transition" id="btn_eliminar_tx_2">
+                                          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                      </button>
+                                  </td>
+                              </tr>
+
+                              <!-- Fila 3 (Gasto) -->
+                              <tr class="fila_transaccion">
+                                  <td class="px-4 py-4 whitespace-nowrap">12 Ago, 2026</td>
+                                  <td class="px-4 py-4 font-medium text-white">Almuerzo Centro Histórico</td>
+                                  <td class="px-4 py-4 hidden md:table-cell">
+                                      <span class="bg-amber-900/40 text-amber-400 text-xs px-2 py-1 rounded">Alimentación</span>
+                                  </td>
+                                  <td class="px-4 py-4 hidden sm:table-cell">Efectivo</td>
+                                  <td class="px-4 py-4 text-right font-bold text-rose-400">-$6.50</td>
+                                  <td class="px-4 py-4 text-center">
+                                      <button class="text-gray-500 hover:text-rose-500 transition" id="btn_eliminar_tx_3">
+                                          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                      </button>
+                                  </td>
+                              </tr>
+                          </tbody>
+                      </table>
+
+                      <!-- Estado vacío de la tabla (Oculto por defecto, JS lo mostrará si no hay datos) -->
+                      <div id="contenedor_sin_resultados" class="hidden flex-col items-center justify-center py-16 text-center">
+                          <svg class="w-12 h-12 text-gray-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                          <p class="text-gray-400 font-medium text-lg">No se encontraron transacciones</p>
+                          <p class="text-gray-500 text-sm mt-1">Ajusta los filtros de búsqueda o agrega un nuevo movimiento.</p>
+                      </div>
+                  </div>
+              </section>
+          </div>
+      </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+</body>
+</html>
