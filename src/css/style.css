@@ -195,3 +195,19 @@ select.input_formulario option {
     background-color: #0f1523 !important;
     color: #ffffff !important;
 }
+/* --- Animaciones para Login --- */
+@keyframes vibrar {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.animacion_error {
+    animation: vibrar 0.3s ease-in-out;
+}
+
+/* Estado de éxito para el input */
+.input_exito {
+    border-color: #10b981 !important; /* emerald-500 */
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5) !important;
+}
