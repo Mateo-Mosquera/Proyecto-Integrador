@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estadísticas y Análisis - Mis Gastos</title>
+    <!-- Flowbite CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <!-- Estilos globales compilados con Tailwind -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-[#0f1523] text-white font-sans antialiased overflow-hidden">
+  
+  <!-- CONTENEDOR PRINCIPAL FLEX -->
+  <div class="flex h-screen w-full">
+      
+      <!-- 1. BARRA LATERAL (SIDEBAR) -->
+      <aside class="hidden md:flex flex-col w-64 bg-[#151c2c] border-r border-gray-800 h-full shrink-0">
+          <!-- Logo -->
+          <div class="flex items-center gap-3 p-6">
+              <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shadow-md shadow-blue-500/30">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"></path></svg>
+              </div>
+              <span class="text-xl font-bold tracking-wide">Mis Gastos</span>
+          </div>
+
+          <!-- Menú de Navegación -->
+          <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+              <a href="../index.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                  <span>Inicio</span>
+              </a>
+
+              <a href="billetera.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                  <span>Billetera</span>
+              </a>
+
+              <!-- Link ACTIVO (Estadísticas) -->
+              <a href="estadisticas.html" class="nav-link nav-link-active">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                  <span>Estadísticas</span>
+              </a>
+
+              <a href="calendario.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span>Calendario</span>
+              </a>
+
+              <a href="transacciones.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                  <span>Transacciones</span>
+              </a>
+          </nav>
+
+          <!-- Menú Inferior (Configuración) -->
+          <div class="p-4 mb-2">
+              <a href="configuracion.html" class="nav-link nav-link-inactive">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span>Configuración</span>
+              </a>
+          </div>
+      </aside>
+
+      <!-- 2. ÁREA PRINCIPAL -->
+      <main class="flex-1 flex flex-col h-full overflow-hidden">
+          
+          <!-- Cabecera Superior (Header) -->
+          <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-6 lg:px-8 border-b border-gray-800/60 shrink-0 gap-4">
+              <div>
+                  <h1 class="text-2xl font-bold text-white tracking-tight">Estadísticas Financieras</h1>
+                  <p class="text-sm text-gray-400 mt-0.5">Analiza el comportamiento y patrones de tus ingresos y gastos.</p>
+              </div>
+              
+              <div class="flex items-center gap-3">
+                  <!-- Selector rápido de períodos -->
+                  <!-- JS TODO: Escuchar cambio de período para re-renderizar ApexCharts -->
+                  <div class="flex items-center bg-[#151c2c] p-1 rounded-xl border border-gray-700">
+                      <button id="btn_filtro_mes" class="btn-filter btn-filter-active" data-periodo="mensual">Mensual</button>
+                      <button id="btn_filtro_trimestre" class="btn-filter btn-filter-inactive" data-periodo="trimestral">Trimestral</button>
+                      <button id="btn_filtro_anual" class="btn-filter btn-filter-inactive" data-periodo="anual">Anual</button>
+                  </div>
+
+                  <!-- Botón de Exportar Reporte -->
+                  <!-- JS TODO: Evento click para generar exportación / descarga PDF o Excel -->
+                  <button id="btn_exportar_reporte" class="flex items-center gap-2 bg-[#151c2c] border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white px-3.5 py-2 rounded-xl text-xs font-medium transition">
+                      <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                      <span class="hidden sm:inline">Exportar</span>
+                  </button>
+              </div>
+          </header>
+
+          <!-- Área de Scroll de Estadísticas -->
+          <div class="flex-1 overflow-y-auto p-6 lg:px-8 pb-24 space-y-6">
+              
+              <!-- FILA 1: Métricas Clave (KPIs) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                  
+                  <!-- Tarjeta 1: Promedio Diario -->
+                  <div class="card bg-[#151c2c] flex flex-col justify-between">
+                      <div class="flex justify-between items-start">
+                          <div>
+                              <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Gasto Promedio Diario</p>
+                              <!-- JS TODO: Calcular (Gasto Total del Mes / Días Transcurridos) -->
+                              <h3 id="kpi_gasto_promedio" class="text-2xl font-bold text-white mt-1.5">$25.00</h3>
+                          </div>
+                          <div class="icon-box bg-blue-600/10 text-blue-500">
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                          </div>
+                      </div>
+                      <div class="mt-4 flex items-center justify-between text-xs text-gray-400">
+                          <span id="kpi_gasto_promedio_meta" class="text-emerald-400 font-medium">Meta: < $30.00</span>
+                          <span>30 días analizados</span>
+                      </div>
+                  </div>
+
+                  <!-- Tarjeta 2: Tasa de Ahorro -->
+                  <div class="card bg-[#151c2c] flex flex-col justify-between">
+                      <div class="flex justify-between items-start">
+                          <div>
+                              <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Tasa de Ahorro</p>
+                              <!-- JS TODO: Calcular ((Ingresos - Gastos) / Ingresos) * 100 -->
+                              <h3 id="kpi_tasa_ahorro" class="text-2xl font-bold text-emerald-400 mt-1.5">76.5%</h3>
+                          </div>
+                          <div class="icon-box bg-emerald-500/10 text-emerald-500">
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                          </div>
+                      </div>
+                      <div class="mt-4 text-xs text-gray-400">
+                          <span class="badge-success" id="kpi_tasa_ahorro_badge">+5.2% vs. mes anterior</span>
+                      </div>
+                  </div>
+
+                  <!-- Tarjeta 3: Categoría Mayor Gasto -->
+                  <div class="card bg-[#151c2c] flex flex-col justify-between">
+                      <div class="flex justify-between items-start">
+                          <div>
+                              <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Categoría de Mayor Impacto</p>
+                              <!-- JS TODO: Identificar la categoría con mayor suma total de gastos -->
+                              <h3 id="kpi_top_categoria_nombre" class="text-xl font-bold text-white mt-1.5">Alimentación</h3>
+                          </div>
+                          <div class="icon-box bg-amber-500/10 text-amber-500">
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                          </div>
+                      </div>
+                      <div class="mt-4 flex items-center justify-between text-xs text-gray-400">
+                          <span id="kpi_top_categoria_monto" class="text-rose-400 font-semibold">$280.00</span>
+                          <span id="kpi_top_categoria_porcentaje">37% del total</span>
+                      </div>
+                  </div>
+
+                  <!-- Tarjeta 4: Proyección Fin de Mes -->
+                  <div class="card bg-[#151c2c] flex flex-col justify-between">
+                      <div class="flex justify-between items-start">
+                          <div>
+                              <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Proyección de Gastos</p>
+                              <!-- JS TODO: (Gasto actual / días transcurridos) * días totales del mes -->
+                              <h3 id="kpi_proyeccion_gasto" class="text-2xl font-bold text-white mt-1.5">$820.00</h3>
+                          </div>
+                          <div class="icon-box bg-purple-500/10 text-purple-400">
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                          </div>
+                      </div>
+                      <div class="mt-4 text-xs text-gray-400">
+                          <span class="text-emerald-400 font-medium">Bajo control presupuestario</span>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- FILA 2: Gráfico Comparativo Principal      -->
+              <div class="card flex flex-col mb-6">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                      <div>
+                          <h3 class="text-lg font-semibold text-white">Comparativa de Ingresos vs. Gastos</h3>
+                          <p class="text-xs text-gray-400">Balance del flujo de caja mensual.</p>
+                      </div>
+                      <div class="flex items-center gap-2">
+                          <select id="filtro_grafico_cuentas" class="select-input min-w-[200px]">
+                              <option value="todas" selected>Todas las cuentas</option>
+                          </select>
+                      </div>
+                  </div>
+                  
+                  <div id="grafico_comparativa_barras" class="w-full h-72 flex items-center justify-center"></div>
+                  
+                  <!-- Leyenda estática -->
+                  <div class="flex items-center justify-center gap-6 mt-6 w-full border-t border-gray-800/60 pt-4">
+                      <div class="flex items-center gap-2">
+                          <span class="w-3 h-3 rounded-full bg-emerald-500 shadow shadow-emerald-500/50"></span>
+                          <span class="text-xs text-gray-400 font-medium">Ingresos Totales</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                          <span class="w-3 h-3 rounded-full bg-rose-500 shadow shadow-rose-500/50"></span>
+                          <span class="text-xs text-gray-400 font-medium">Gastos Totales</span>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- FILA 3: Gráfico Donut de Categorías        -->
+              <div class="card flex flex-col mb-6">
+                  <div class="flex justify-between items-center mb-6">
+                      <div>
+                          <h3 class="text-lg font-semibold text-white">Distribución por Categoría</h3>
+                          <p class="text-xs text-gray-400">Desglose porcentual de tus consumos.</p>
+                      </div>
+                      <span id="total_categorias_count" class="text-xs text-gray-400 bg-[#0f1523] px-3 py-1.5 rounded-lg border border-gray-700">0 Categorías</span>
+                  </div>
+                  
+                <div id="grafico_donut_distribucion" class="w-full min-h-[320px]"></div>                  
+                  <div class="pt-4 border-t border-gray-800 flex justify-between text-xs text-gray-400 mt-6">
+                      <span>Total analizado (Gastos)</span>
+                      <span id="valor_total_analizado_gastos" class="font-bold text-white">$0.00</span>
+                  </div>
+              </div>
+
+              <!-- FILA 4: Presupuesto & Tabla Detallada      -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  
+                  <!-- Tarjeta Presupuesto -->
+                  <div class="card flex flex-col">
+                      <div class="flex justify-between items-center mb-6">
+                          <div>
+                              <h3 class="text-lg font-semibold text-white">Límite Presupuestario</h3>
+                              <p class="text-xs text-gray-400">Control del mes actual.</p>
+                          </div>
+                          <button id="btn_configurar_presupuesto" class="text-xs text-blue-500 hover:text-blue-400 transition font-medium bg-blue-500/10 px-2.5 py-1 rounded">Configurar</button>
+                      </div>
+
+                      <div class="space-y-5 flex-1 justify-center flex flex-col">
+                          <div>
+                              <div class="flex justify-between text-sm mb-1.5">
+                                  <span class="text-gray-300 font-medium">Presupuesto General</span>
+                                  <span class="text-white font-bold"><span id="presupuesto_gastado_monto">$0.00</span> / <span id="presupuesto_total_monto" class="text-gray-400">$0.00</span></span>
+                              </div>
+                              <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                  <div id="barra_progreso_presupuesto" class="bg-blue-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                              </div>
+                              <p id="presupuesto_alerta_texto" class="text-xs text-gray-400 mt-2">No has definido un presupuesto aún.</p>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Tabla -->
+                  <div class="card lg:col-span-2 flex flex-col">
+                      <div class="flex justify-between items-center mb-6">
+                          <div>
+                              <h3 class="text-lg font-semibold text-white">Desglose Detallado</h3>
+                              <p class="text-xs text-gray-400">Ordenado por volumen monetario.</p>
+                          </div>
+                          <select id="filtro_tipo_categoria" class="select-input">
+                              <option value="gasto" selected>Solo Gastos</option>
+                              <option value="ingreso">Solo Ingresos</option>
+                          </select>
+                      </div>
+
+                      <div class="overflow-x-auto flex-1">
+                          <table class="w-full text-sm text-left text-gray-400">
+                              <thead class="text-xs text-gray-500 uppercase bg-[#0f1523] rounded-lg">
+                                  <tr>
+                                      <th scope="col" class="px-4 py-3 rounded-l-lg">Categoría</th>
+                                      <th scope="col" class="px-4 py-3 text-right">Monto</th>
+                                      <th scope="col" class="px-4 py-3 text-right">Impacto</th>
+                                      <th scope="col" class="px-4 py-3 rounded-r-lg text-center">Progreso</th>
+                                  </tr>
+                              </thead>
+                              <tbody id="tabla_cuerpo_categorias" class="divide-y divide-gray-800">
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+      </main>
+  </div>
+
+  <!-- Librerías de soporte -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- Lógica específica de la página -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/estadisticas.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión - Mis Gastos</title>
+    
+    <!-- Flowbite y Estilos base -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Motor de Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+</head>
+<body class="bg-[#0f1523] text-white font-sans antialiased min-h-screen flex items-center justify-center overflow-hidden relative">
+    
+    <!-- Elementos decorativos de fondo -->
+    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Contenedor Principal de Login -->
+    <main class="w-full max-w-md p-6 relative z-10">
+        <div class="bg-[#151c2c] rounded-2xl p-8 border border-gray-800 shadow-2xl">
+            
+            <!-- Cabecera -->
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/30">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"></path></svg>
+                </div>
+                <h1 class="text-2xl font-bold text-white tracking-tight">Bienvenido de nuevo</h1>
+                <p class="text-sm text-gray-400 mt-1">Ingresa tus credenciales para acceder a Mis Gastos.</p>
+            </div>
+
+            <!-- Formulario -->
+            <form id="form_login" class="space-y-5" novalidate>
+                
+                <!-- Usuario -->
+                <div>
+                    <label for="input_usuario" class="block mb-2 text-sm font-medium text-gray-300">Usuario</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <input type="text" id="input_usuario" class="input_formulario pl-10" placeholder="mateo" required>
+                    </div>
+                </div>
+
+                <!-- Contraseña -->
+                <div>
+                    <label for="input_password" class="block mb-2 text-sm font-medium text-gray-300">Contraseña</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <input type="password" id="input_password" class="input_formulario pl-10" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <!-- Mensaje de Error (Oculto por defecto) -->
+                <div id="mensaje_alerta_login" class="hidden p-3 text-sm text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg text-center font-medium transition-all">
+                    Credenciales incorrectas. Inténtalo de nuevo.
+                </div>
+
+                <!-- Botón -->
+                <button type="submit" id="btn_ingresar" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/50 font-medium rounded-lg text-sm px-5 py-3 text-center transition shadow-lg shadow-blue-500/20 mt-2 flex justify-center items-center gap-2">
+                    <span>Iniciar Sesión</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Script de lógica de autenticación -->
+    <script src="../js/login.js"></script>
+</body>
+</html>
