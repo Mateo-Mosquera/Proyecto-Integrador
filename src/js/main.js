@@ -41,4 +41,3 @@ inputSubirAvatar.addEventListener('change', (e) => {
         reader.readAsDataURL(archivo);
     }
 });
-

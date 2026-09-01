@@ -45,7 +45,6 @@
                   <span>Transacciones</span>
               </a>
           </nav>
-
           <!-- Menú Inferior (Configuración) -->
           <div class="p-4 mb-2">
               <a href="/src/pages/configuracion.html" class="nav-link nav-link-inactive">
@@ -54,17 +53,14 @@
               </a>
           </div>
       </aside>
-
       <!-- 2. ÁREA PRINCIPAL -->
       <main class="flex-1 flex flex-col h-full overflow-hidden">
-          
           <!-- Cabecera Superior (Header) -->
           <header class="flex justify-between items-center p-6 lg:px-8 shrink-0">
               <div>
                   <h1 class="text-2xl font-bold text-white flex items-center gap-2">¡Hola, <span id="nombre_usuario">Usuario</span>! <span class="text-xl"></span></h1>
                   <p class="text-sm text-gray-400 mt-1">Aquí tienes un resumen de tus finanzas.</p>
               </div>
-              
               <div class="flex items-center gap-4">
                   <button class="hidden md:flex items-center gap-2 bg-[#151c2c] border border-gray-700 px-4 py-2 rounded-lg text-sm text-gray-300 hover:text-white transition">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -77,13 +73,10 @@
                   <img id="img_perfil" class="w-10 h-10 rounded-full border border-gray-700 cursor-pointer object-cover" src="/docs/images/people/profile-picture-3.jpg" alt="Perfil">
               </div>
           </header>
-
           <!-- Área de Scroll del Dashboard -->
           <div class="flex-1 overflow-y-auto p-6 lg:px-8 pb-24">
-              
               <!-- FILA 1: Tarjetas Resumen -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                  
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">   
                   <!-- Balance Total -->
                   <div class="summary-card bg-[#101b3b] border-blue-900/40">
                       <div class="flex items-start gap-4">
@@ -99,7 +92,6 @@
                           <span class="w-2 h-2 rounded-full bg-green-500"></span> Actualizado hoy
                       </p>
                   </div>
-
                   <!-- Ingresos -->
                   <div class="summary-card bg-[#12231e] border-green-900/40">
                       <div class="flex items-start gap-4">
@@ -116,7 +108,6 @@
                           <span id="porcentaje_ingresos">0%</span> vs. mes anterior
                       </p>
                   </div>
-
                   <!-- Gastos -->
                   <div class="summary-card bg-[#241318] border-red-900/40">
                       <div class="flex items-start gap-4">
@@ -134,7 +125,6 @@
                       </p>
                   </div>
               </div>
-
               <!-- FILA 2: Gráfico Pastel y Transacciones -->
               <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
                   
@@ -147,29 +137,14 @@
                               <option value="mes-anterior">Mes anterior</option>
                           </select>
                       </div>
-                      <div class="flex flex-col md:flex-row items-center gap-8">
-                        <!-- Gráfico -->
-                          <div id="grafico_pastel_categorias" class="w-full md:w-1/2 h-64 flex items-center justify-center">
-                              <!-- ApexCharts interno -->
-                          </div>
-                          
-                          <!-- LEYENDA CORREGIDA: Integrada al flujo normal, sin absolute -->
-                          <div class="flex items-center justify-center gap-6 mt-4 w-full pb-2">
-                              <div class="flex items-center gap-2">
-                                  <span class="w-3 h-3 rounded-full bg-emerald-500 shadow shadow-emerald-500/50"></span>
-                                  <span class="text-xs text-gray-400 font-medium">Ingresos</span>
-                              </div>
-                              <div class="flex items-center gap-2">
-                                  <span class="w-3 h-3 rounded-full bg-blue-500 shadow shadow-blue-500/50"></span>
-                                  <span class="text-xs text-gray-400 font-medium">Gastos / Egresos</span>
-                              </div>
-                          </div>                        
-                          <div id="lista_leyenda_categorias" class="flex-1 w-full space-y-3">
-                              <button id="btn_ver_categorias" class="w-full mt-4 py-2 text-sm text-gray-400 border border-gray-700 rounded-lg hover:bg-gray-800 transition">Ver todas las categorías</button>
-                          </div>
-                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                        <div id="grafico_pastel_categorias" class="w-full h-64"></div>
+                        <div id="lista_leyenda_categorias" class="w-full space-y-3 overflow-y-auto max-h-64 pr-2">
+                            
+                            <button id="btn_ver_categorias" class="w-full mt-4 py-2 text-sm text-gray-400 border border-gray-700 rounded-lg hover:bg-gray-800 transition">Ver todas las categorías</button>
+                        </div>
+                    </div>
                   </div>
-
                   <!-- Transacciones Recientes -->
                   <div class="card flex flex-col">
                       <div class="flex justify-between items-center mb-6">
@@ -193,10 +168,8 @@
                       </ul>
                   </div>
               </div>
-
               <!-- FILA 3: Gráfico de Líneas, Insights y Acciones -->
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"> 
                   <!-- Evolución (Gráfico Líneas) -->
                   <div class="card lg:col-span-2">
                        <div class="flex justify-between items-center mb-6">
@@ -210,7 +183,6 @@
                           <!-- ApexCharts interno -->
                       </div>
                   </div>
-
                   <!-- Columna Derecha -->
                   <div class="flex flex-col gap-6">
                       <!-- Tarjeta Insights -->
@@ -223,7 +195,6 @@
                           <p id="insight_mensaje" class="text-sm text-gray-500 mt-1 mb-4">Tus gastos este mes son 8% menores que el mes pasado.</p>
                           <button id="btn_ver_estadisticas" class="w-full py-2 text-sm text-white bg-[#0f1523] border border-gray-700 rounded-lg hover:bg-gray-800 transition">Ver estadísticas detalladas</button>
                       </div>
-
                       <!-- Acciones Rápidas -->
                       <div class="card">
                           <h3 class="text-md font-semibold text-white mb-4">Acciones Rápidas</h3>
@@ -253,13 +224,10 @@
 
           </div>
       </main>
-
-  </div>
-    
+  </div>  
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-  <script src="./src/js/app.js"></script>    
-
+  <script src="./src/js/app.js"></script>
 </body>
 </html>

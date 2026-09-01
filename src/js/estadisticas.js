@@ -1,18 +1,9 @@
-document.addEventListener('DOMContentLoaded', () => {
-    if (localStorage.getItem('sesion_activa') !== 'true') {
-        window.location.href = 'login.html';
-    }
-});
-
+// Variables Globales
 let transacciones = JSON.parse(localStorage.getItem("transacciones")) || [];
-let presupuesto = Number(localStorage.getItem("presupuesto_mensual")) || 0;
-
-let ingresosGlobales = 0;
-let gastosGlobales = 0;
-
-// Gráficos de ApexCharts
-let chartComparativa = null;
-let chartDonut = null;
+let ingresos = 0;
+let gastos = 0;
+let presupuesto = 0;
+let graficoComparativa = null;
 
 // Elementos del DOM
 const gastoPromedio = document.getElementById("kpi_gasto_promedio");
@@ -23,265 +14,280 @@ const topCategoriaPorcentaje = document.getElementById("kpi_top_categoria_porcen
 const proyeccion = document.getElementById("kpi_proyeccion_gasto");
 const totalAnalizado = document.getElementById("valor_total_analizado_gastos");
 const tablaCategorias = document.getElementById("tabla_cuerpo_categorias");
-const filtroCuentaGrafico = document.getElementById("filtro_grafico_cuentas");
-const filtroTipoCategoria = document.getElementById("filtro_tipo_categoria");
-const totalCategoriasCount = document.getElementById("total_categorias_count");
 
-// --- 1. CARGAR CUENTAS EN EL FILTRO ---
-function cargarCuentasFiltro() {
-    let cuentas = JSON.parse(localStorage.getItem("cuentas")) || [];
-    filtroCuentaGrafico.innerHTML = '<option value="todas">Todas las cuentas</option>';
-    cuentas.forEach(c => {
-        filtroCuentaGrafico.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
-    });
+// PALETA DE COLORES CONSISTENTES
+const PALETA_COLORES = [
+    "#3b82f6", "#10b981", "#8b5cf6", "#f59e0b", "#f43f5e", 
+    "#06b6d4", "#84cc16", "#ec4899", "#f97316", "#6366f1"
+];
+
+function obtenerColorCategoria(nombreCategoria) {
+    let hash = 0;
+    for (let i = 0; i < nombreCategoria.length; i++) {
+        hash = nombreCategoria.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    let index = Math.abs(hash) % PALETA_COLORES.length;
+    return PALETA_COLORES[index];
 }
 
-// --- 2. CÁLCULOS GLOBALES (KPIs Superiores) ---
-function calcularTotalesKPIs() {
-    ingresosGlobales = 0;
-    gastosGlobales = 0;
+function calcularTotales() {
+    ingresos = 0;
+    gastos = 0;
+    for (let i = 0; i < transacciones.length; i++) {
+        if (transacciones[i].tipo === "ingreso") ingresos += Number(transacciones[i].monto);
+        if (transacciones[i].tipo === "gasto") gastos += Number(transacciones[i].monto);
+    }
+}
 
-    transacciones.forEach(t => {
-        if (t.tipo === "ingreso") ingresosGlobales += Number(t.monto);
-        if (t.tipo === "gasto") gastosGlobales += Number(t.monto);
-    });
+function mostrarEstadisticas() {
+    let promedio = 0;
+    let ahorro = 0;
+    let gastoProyectado = 0;
 
-    let promedio = gastosGlobales > 0 ? gastosGlobales / 30 : 0;
-    let gastoProyectado = promedio * 30;
-    let ahorro = ingresosGlobales > 0 ? ((ingresosGlobales - gastosGlobales) / ingresosGlobales) * 100 : 0;
+    // Obtener datos reales del calendario (Fechas de hoy)
+    let hoy = new Date();
+    let diaActual = hoy.getDate();
+    let diasMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+
+    if (gastos > 0) {
+        promedio = gastos / diaActual; 
+        gastoProyectado = promedio * diasMes;
+    }
+
+    if (ingresos > 0) {
+        ahorro = ((ingresos - gastos) / ingresos) * 100;
+        if (ahorro < 0) ahorro = 0; // Tasa mínima de 0 si los gastos superan los ingresos
+    }
 
     gastoPromedio.textContent = "$" + promedio.toFixed(2);
     tasaAhorro.textContent = ahorro.toFixed(1) + "%";
     proyeccion.textContent = "$" + gastoProyectado.toFixed(2);
-    totalAnalizado.textContent = "$" + gastosGlobales.toFixed(2);
+    totalAnalizado.textContent = "$" + gastos.toFixed(2);
+
+    // Actualiza el texto para reflejar los días transcurridos
+    const metaText = document.getElementById("kpi_gasto_promedio_meta");
+    if(metaText && metaText.nextElementSibling) {
+        metaText.nextElementSibling.textContent = `${diaActual} días analizados`;
+    }
 }
 
-// --- 3. GRÁFICO COMPARATIVO SINCORNIZADO ---
-function actualizarGraficoComparativo() {
-    let idCuentaFiltro = filtroCuentaGrafico.value;
-    let ingGrafico = 0;
-    let gasGrafico = 0;
-
-    transacciones.forEach(t => {
-        if (idCuentaFiltro === "todas" || t.cuenta === idCuentaFiltro) {
-            if (t.tipo === "ingreso") ingGrafico += Number(t.monto);
-            if (t.tipo === "gasto") gasGrafico += Number(t.monto);
-        }
-    });
-
-    if (chartComparativa) chartComparativa.destroy();
-
-    let opciones = {
-        chart: { type: "bar", height: 280, foreColor: '#9ca3af', toolbar: { show: false } },
-        series: [
-            { name: "Ingresos", data: [ingGrafico] },
-            { name: "Gastos", data: [gasGrafico] }
-        ],
-        colors: ['#10b981', '#f43f5e'],
-        xaxis: { categories: ["Balance"] },
-        plotOptions: { bar: { borderRadius: 4, columnWidth: '40%' } },
-        dataLabels: { enabled: false },
-        grid: { borderColor: '#1f2937' },
-        theme: { mode: 'dark' }
-    };
-
-    chartComparativa = new ApexCharts(document.querySelector("#grafico_comparativa_barras"), opciones);
-    chartComparativa.render();
-}
-
-// --- 4. TABLA DINÁMICA POR TIPO (Solo Gastos / Solo Ingresos) ---
-function actualizarTablaCategorias() {
-    let tipoSeleccionado = filtroTipoCategoria.value; // "gasto" o "ingreso"
+function calcularCategorias() {
     let categorias = {};
-    let totalSeccion = 0;
-
-    transacciones.forEach(t => {
-        if (t.tipo === tipoSeleccionado) {
-            categorias[t.categoria] = (categorias[t.categoria] || 0) + Number(t.monto);
-            totalSeccion += Number(t.monto);
+    for (let i = 0; i < transacciones.length; i++) {
+        let t = transacciones[i];
+        if (t.tipo === "gasto") {
+            let monto = Number(t.monto);
+            if (categorias[t.categoria]) {
+                categorias[t.categoria] += monto;
+            } else {
+                categorias[t.categoria] = monto;
+            }
         }
-    });
+    }
+    return categorias;
+}
 
-    tablaCategorias.innerHTML = "";
-    totalCategoriasCount.textContent = Object.keys(categorias).length + " Categorías";
+function mostrarCategoriaMayor() {
+    let categorias = calcularCategorias();
+    let nombre = "Ninguna";
+    let mayor = 0;
 
-    // Estilos dependiendo del tipo
-    let colorBadge = tipoSeleccionado === "gasto" ? "bg-rose-500" : "bg-emerald-500";
-    let colorTexto = tipoSeleccionado === "gasto" ? "text-rose-400" : "text-emerald-400";
-
-    // Ordenar categorías de mayor a menor monto
-    let categoriasOrdenadas = Object.entries(categorias).sort((a, b) => b[1] - a[1]);
-
-    if (categoriasOrdenadas.length === 0) {
-        tablaCategorias.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-500">No hay transacciones registradas de este tipo.</td></tr>`;
-        return;
+    for (let categoria in categorias) {
+        if (categorias[categoria] > mayor) {
+            mayor = categorias[categoria];
+            nombre = categoria;
+        }
     }
 
-    categoriasOrdenadas.forEach(([cat, monto]) => {
-        let porcentaje = totalSeccion > 0 ? (monto / totalSeccion) * 100 : 0;
+    let porcentaje = gastos > 0 ? (mayor / gastos) * 100 : 0;
+
+    topCategoria.textContent = nombre;
+    topCategoriaMonto.textContent = "$" + mayor.toFixed(2);
+    topCategoriaPorcentaje.textContent = porcentaje.toFixed(1) + "% del total";
+}
+
+function mostrarPresupuesto() {
+    let porcentaje = 0;
+    let restante = 0;
+
+    if (presupuesto > 0) {
+        porcentaje = (gastos / presupuesto) * 100;
+        if (porcentaje > 100) porcentaje = 100; // Limitar visualmente al 100%
+        restante = presupuesto - gastos;
+    }
+
+    document.getElementById("presupuesto_gastado_monto").textContent = "$" + gastos.toFixed(2);
+    document.getElementById("presupuesto_total_monto").textContent = "$" + presupuesto.toFixed(2);
+    document.getElementById("barra_progreso_presupuesto").style.width = porcentaje + "%";
+
+    let estadoPresupuesto = document.getElementById("presupuesto_alerta_texto");
+    if (restante >= 0) {
+        estadoPresupuesto.innerHTML = `Has consumido el <strong class="text-blue-400">${porcentaje.toFixed(1)}%</strong> de tu presupuesto. Quedan <strong>$${restante.toFixed(2)}</strong> disponibles.`;
+    } else {
+        estadoPresupuesto.innerHTML = `Te has excedido del presupuesto por <strong class="text-rose-400">$${Math.abs(restante).toFixed(2)}</strong>.`;
+    }
+}
+
+function mostrarCategorias() {
+    let categorias = calcularCategorias();
+    tablaCategorias.innerHTML = "";
+
+    for (let categoria in categorias) {
+        let monto = categorias[categoria];
+        let porcentaje = gastos > 0 ? (monto / gastos) * 100 : 0;
+        let color = obtenerColorCategoria(categoria);
 
         tablaCategorias.innerHTML += `
             <tr class="hover:bg-[#1a2333]/50 transition">
                 <td class="px-4 py-3.5 font-medium text-white flex items-center gap-3">
-                    <span class="w-3 h-3 rounded-full ${colorBadge}"></span>
-                    <span>${cat}</span>
+                    <span class="w-3 h-3 rounded-full" style="background-color: ${color}"></span>
+                    <span>${categoria}</span>
                 </td>
+                <td class="px-4 py-3.5 text-gray-400">-</td>
                 <td class="px-4 py-3.5 text-right font-semibold text-white">$${monto.toFixed(2)}</td>
                 <td class="px-4 py-3.5 text-right text-gray-400">${porcentaje.toFixed(1)}%</td>
                 <td class="px-4 py-3.5">
                     <div class="w-24 bg-gray-800 rounded-full h-1.5 mx-auto">
-                        <div class="${colorBadge} h-1.5 rounded-full" style="width: ${porcentaje}%"></div>
+                        <div class="h-1.5 rounded-full" style="width: ${porcentaje.toFixed(1)}%; background-color: ${color}"></div>
                     </div>
                 </td>
             </tr>
         `;
+    }
+}
+
+// NUEVA: FILTRO DE CUENTAS
+function cargarFiltroCuentasGrafico() {
+    let cuentas = JSON.parse(localStorage.getItem("cuentas")) || [];
+    let select = document.getElementById("filtro_grafico_cuentas");
+    
+    if (!select) return;
+    
+    select.innerHTML = '<option value="todas">Todas las cuentas</option>';
+    cuentas.forEach(c => {
+        select.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
+    });
+
+    select.addEventListener("change", (e) => {
+        actualizarGraficoComparativa(e.target.value);
     });
 }
 
-// --- 5. GRÁFICO DONUT (KPI TOP CATEGORIA) ---
-// --- 5. GRÁFICO DONUT (KPI TOP CATEGORIA) ---
-function actualizarGraficoDonutYTopCat() {
-    let categoriasGastos = {};
-    
-    // 1. Agrupar categorías y limpiar datos antiguos vacíos
+// ACTUALIZADA: GRÁFICO COMPARATIVA RESPONSIVE AL FILTRO
+function actualizarGraficoComparativa(cuentaId = "todas") {
+    let ingresosFiltrados = 0;
+    let gastosFiltrados = 0;
+
     transacciones.forEach(t => {
-        if (t.tipo === "gasto") {
-            // Si la categoría está vacía o es undefined (datos viejos), le asignamos un nombre visible
-            let nombreCategoria = (t.categoria && t.categoria.trim() !== "") ? t.categoria : "Sin Categoría / Otros";
-            categoriasGastos[nombreCategoria] = (categoriasGastos[nombreCategoria] || 0) + Number(t.monto);
+        if (cuentaId === "todas" || t.cuenta === cuentaId) {
+            let monto = Number(t.monto);
+            if (t.tipo === "ingreso") ingresosFiltrados += monto;
+            if (t.tipo === "gasto") gastosFiltrados += monto;
         }
     });
 
-    let nombres = Object.keys(categoriasGastos);
-    let valores = Object.values(categoriasGastos);
-
-    // 2. Calcular el TOP 1 (Categoría Mayor)
-    let nombreMayor = "Ninguna";
-    let mayorMonto = 0;
-    
-    nombres.forEach((cat, index) => {
-        if (valores[index] > mayorMonto) {
-            mayorMonto = valores[index];
-            nombreMayor = cat;
-        }
-    });
-
-    let porcentajeTop = gastosGlobales > 0 ? (mayorMonto / gastosGlobales) * 100 : 0;
-    topCategoria.textContent = nombreMayor;
-    topCategoriaMonto.textContent = "$" + mayorMonto.toFixed(2);
-    topCategoriaPorcentaje.textContent = porcentajeTop.toFixed(1) + "% del total";
-
-    // 3. Renderizar Gráfico Donut
-    if (chartDonut) chartDonut.destroy();
-
-    // Paleta de colores asignada a tus categorías específicas para que el diseño sea coherente
-    const paletaColores = {
-        "Alimentación": "#f59e0b",         // Ámbar
-        "Transporte": "#10b981",           // Esmeralda
-        "Insumos y Negocio": "#8b5cf6",    // Morado
-        "Ventas de Mercadería": "#3b82f6", // Azul
-        "Servicios de Arte": "#06b6d4",    // Cyan
-        "Ocio y Entretenimiento": "#f43f5e",// Rosa
-        "Sin Categoría / Otros": "#6b7280" // Gris
+    let opciones = {
+        chart: { type: "bar", height: 280, toolbar: { show: false } },
+        series: [
+            { name: "Ingresos", data: [ingresosFiltrados] },
+            { name: "Gastos", data: [gastosFiltrados] }
+        ],
+        colors: ["#10b981", "#f43f5e"], 
+        xaxis: { categories: ["Balance de flujo de caja"], labels: { style: { colors: '#9ca3af' } } },
+        yaxis: { labels: { style: { colors: '#9ca3af' } } },
+        plotOptions: {
+            bar: { borderRadius: 4, dataLabels: { position: 'top' } }
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val) { return "$" + val.toFixed(2); },
+            style: { colors: ["#ffffff"] },
+            offsetY: -20
+        },
+        legend: { labels: { colors: '#9ca3af' } },
+        grid: { borderColor: '#1f2937' }
     };
 
-    // Mapear los colores en el mismo orden que los nombres obtenidos
-    let coloresGrafico = nombres.map(nombre => paletaColores[nombre] || "#9ca3af");
+    let contenedor = document.querySelector("#grafico_comparativa_barras");
+    
+    if (!graficoComparativa) {
+        contenedor.innerHTML = ""; 
+        graficoComparativa = new ApexCharts(contenedor, opciones);
+        graficoComparativa.render();
+    } else {
+        graficoComparativa.updateOptions(opciones);
+    }
+}
 
-    // Si no hay datos, mostrar anillo vacío
-    if (valores.length === 0) { 
-        nombres = ["Sin gastos registrados"]; 
-        valores = [1]; 
-        coloresGrafico = ["#1f2937"]; 
+// ACTUALIZADA: GRÁFICO CATEGORÍAS CON COLORES EXACTOS
+function crearGraficoCategorias() {
+    let categorias = calcularCategorias();
+    let nombres = [];
+    let valores = [];
+    let colores = [];
+
+    for (let categoria in categorias) {
+        nombres.push(categoria);
+        valores.push(categorias[categoria]);
+        colores.push(obtenerColorCategoria(categoria));
     }
 
-    let opcionesDonut = {
-        chart: { 
-            type: "donut", 
-            height: 320,
-            background: 'transparent',
-            foreColor: '#9ca3af' 
-        },
+    if (valores.length === 0) {
+        nombres = ["Sin gastos"];
+        valores = [0];
+        colores = ["#374151"]; // Gris si no hay data
+    }
+
+    let opciones = {
+        chart: { type: "donut", height: 280 },
         series: valores,
         labels: nombres,
-        colors: coloresGrafico, // Aplicamos nuestra paleta personalizada
-        stroke: { 
-            show: true, 
-            colors: '#151c2c', 
-            width: 2 
-        },
-        theme: { mode: 'dark' },
-        dataLabels: { enabled: false },
+        colors: colores,
         legend: { 
             show: true, 
-            position: 'bottom',
-            fontSize: '13px',
-            fontFamily: 'inherit',
-            labels: { colors: '#9ca3af' },
-            markers: { 
-                width: 12, 
-                height: 12, 
-                radius: 12 
-            },
-            itemMargin: { 
-                horizontal: 10, 
-                vertical: 5 
-            }
-        }
+            position: 'bottom', 
+            labels: { colors: '#9ca3af' } 
+        },
+        tooltip: { y: { formatter: function(val) { return "$" + val.toFixed(2); } } },
+        stroke: { width: 1, colors: ['#0f1523'] }
     };
 
-    chartDonut = new ApexCharts(document.querySelector("#grafico_donut_distribucion"), opcionesDonut);
-    chartDonut.render();
-}
+    let contenedor = document.querySelector("#grafico_donut_distribucion");
+    contenedor.innerHTML = ""; 
 
-// --- 6. PRESUPUESTO ---
-function actualizarPresupuesto() {
-    let porcentaje = presupuesto > 0 ? (gastosGlobales / presupuesto) * 100 : 0;
-    let restante = presupuesto - gastosGlobales;
-
-    document.getElementById("presupuesto_gastado_monto").textContent = "$" + gastosGlobales.toFixed(2);
-    document.getElementById("presupuesto_total_monto").textContent = "$" + presupuesto.toFixed(2);
+    let grafico = new ApexCharts(contenedor, opciones);
+    grafico.render();
     
-    // Evitar que la barra sobrepase el 100% visualmente
-    let anchoBarra = porcentaje > 100 ? 100 : porcentaje;
-    let barraDOM = document.getElementById("barra_progreso_presupuesto");
-    barraDOM.style.width = anchoBarra + "%";
-
-    let textoAlerta = document.getElementById("presupuesto_alerta_texto");
-    if (presupuesto === 0) {
-        textoAlerta.textContent = "Haz clic en 'Configurar' para establecer un límite mensual.";
-        barraDOM.classList.replace("bg-blue-600", "bg-gray-600");
-    } else if (restante < 0) {
-        textoAlerta.innerHTML = `Has <strong class="text-rose-400">excedido</strong> tu límite por $${Math.abs(restante).toFixed(2)}.`;
-        barraDOM.classList.replace("bg-blue-600", "bg-rose-500");
-    } else {
-        textoAlerta.innerHTML = `Has consumido el <strong class="text-blue-400">${porcentaje.toFixed(1)}%</strong>. Quedan <strong>$${restante.toFixed(2)}</strong> disponibles.`;
-        barraDOM.classList.replace("bg-rose-500", "bg-blue-600");
+    let totalCategoriasCount = document.getElementById("total_categorias_count");
+    if(totalCategoriasCount) {
+        let nCat = (valores.length === 1 && valores[0] === 0) ? 0 : nombres.length;
+        totalCategoriasCount.textContent = nCat + (nCat === 1 ? " Categoría" : " Categorías");
     }
 }
 
-document.getElementById("btn_configurar_presupuesto").addEventListener("click", function() {
-    let inputUsuario = prompt("Ingresa tu límite de presupuesto mensual base ($):", presupuesto);
-    if (inputUsuario !== null && !isNaN(Number(inputUsuario))) {
-        presupuesto = Number(inputUsuario);
-        localStorage.setItem("presupuesto_mensual", presupuesto);
-        actualizarPresupuesto();
+// EVENTOS DE BOTONES
+document.getElementById("btn_configurar_presupuesto")?.addEventListener("click", function() {
+    let nuevoPresupuesto = Number(prompt("Ingresa tu presupuesto general (Ej. 1000):"));
+    if (!isNaN(nuevoPresupuesto) && nuevoPresupuesto >= 0) {
+        presupuesto = nuevoPresupuesto;
+        mostrarPresupuesto();
     }
 });
 
-// Eventos de Filtros
-filtroCuentaGrafico.addEventListener("change", actualizarGraficoComparativo);
-filtroTipoCategoria.addEventListener("change", actualizarTablaCategorias);
-document.getElementById("btn_exportar_reporte").addEventListener("click", () => window.print());
+document.getElementById("btn_exportar_reporte")?.addEventListener("click", function() {
+    window.print();
+});
 
-// Inicializador
-function iniciarEstadisticas() {
-    cargarCuentasFiltro();
-    calcularTotalesKPIs();
-    actualizarGraficoComparativo();
-    actualizarTablaCategorias();
-    actualizarGraficoDonutYTopCat();
-    actualizarPresupuesto();
+// INICIAR
+function iniciar() {
+    calcularTotales();
+    mostrarEstadisticas();
+    mostrarCategoriaMayor();
+    mostrarPresupuesto();
+    mostrarCategorias();
+    cargarFiltroCuentasGrafico();
+    actualizarGraficoComparativa("todas");
+    crearGraficoCategorias();
 }
 
-iniciarEstadisticas();
+iniciar();

@@ -74,7 +74,7 @@
   
   .calendar-day {
     @apply bg-[#0f1523] min-h-[100px] p-2 transition hover:bg-[#1a2333] cursor-pointer relative flex flex-col gap-1;
-  }
+    }
   
   .calendar-day-inactive {
     @apply bg-[#0b101a] opacity-50 cursor-default hover:bg-[#0b101a];
@@ -85,7 +85,7 @@
   }
   
   .calendar-date-num {
-    @apply text-sm font-medium text-gray-400 w-7 h-7 flex items-center justify-center rounded-full group-hover:text-white transition-colors;
+    @apply text-sm font-medium text-gray-400 w-7 h-7 flex items-center justify-center rounded-full transition-colors;
   }
   
   .calendar-date-today {
@@ -120,13 +120,6 @@
   }
 
   /* Clases de estado (JS las inyectará) */
-  .input_error {
-    @apply border-rose-500 ring-1 ring-rose-500/50 focus:border-rose-500 focus:ring-rose-500 bg-rose-500/5 !important;
-  }
-
-  .input_valido {
-    @apply border-emerald-500 focus:border-emerald-500 focus:ring-emerald-500 bg-emerald-500/5 !important;
-  }
 
   /* Clases de estado (JS las inyectará) */
   .input_error {

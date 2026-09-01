@@ -4,16 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Transacciones - Mis Gastos</title>
-    
-    <!-- Flowbite y Estilos base -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#0f1523] text-white font-sans antialiased overflow-hidden">
-
 <div class="flex h-screen w-full">
-
     <!-- 1. BARRA LATERAL (SIDEBAR) -->
 <aside class="hidden md:flex flex-col w-64 bg-[#151c2c] border-r border-gray-800 h-full shrink-0">
     <div class="flex items-center gap-3 p-6">
@@ -22,7 +18,6 @@
             </div>
             <span class="text-xl font-bold tracking-wide">Mis Gastos</span>
         </div>
-
         <!-- Menú de Navegación -->
         <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
             <a href="../../index.html" class="nav-link nav-link-inactive">
@@ -47,7 +42,6 @@
                   <span>Transacciones</span>
               </a>
           </nav>
-
           <div class="p-4 mb-2">
               <a href="configuracion.html" class="nav-link nav-link-inactive">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -55,30 +49,24 @@
               </a>
           </div>
       </aside>
-
       <!-- 2. ÁREA PRINCIPAL -->
       <main class="flex-1 flex flex-col h-full overflow-hidden">
-          
           <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center p-6 lg:px-8 border-b border-gray-800/60 shrink-0 gap-4">
               <div>
                   <h1 class="text-2xl font-bold text-white tracking-tight">Gestión de Transacciones</h1>
                   <p class="text-sm text-gray-400 mt-0.5">Registra, edita y filtra tu historial de movimientos.</p>
               </div>
           </header>
-
           <!-- Layout dividido: Formulario (Izq) y Tabla (Der) -->
           <!-- FIX: En móvil hace scroll toda la página, en LG se divide -->
           <div class="flex-1 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
-              
               <!-- SECCIÓN IZQUIERDA: Formulario de Registro -->
               <!-- FIX: lg:h-full y lg:overflow-y-auto para scroll independiente en PC -->
               <section class="w-full lg:w-[400px] border-b lg:border-b-0 lg:border-r border-gray-800/60 bg-[#151c2c] p-6 lg:p-8 shrink-0 lg:h-full lg:overflow-y-auto">
                   <h3 class="text-lg font-semibold text-white mb-6">Nuevo Movimiento</h3>
-                      <!-- ... (El resto de tus inputs de transacciones se quedan exactamente igual) ... -->
-                  
+                      <!-- ... (El resto de tus inputs de transacciones se quedan exactamente igual) ... --> 
                   <!-- JS TODO: Escuchar el evento 'submit' de este formulario para validar y procesar -->
-                  <form id="form_registro_transaccion" class="space-y-5" novalidate>
-                      
+                  <form id="form_registro_transaccion" class="space-y-5" novalidate>   
                       <!-- Tipo de Transacción (Radio buttons) -->
                       <div>
                           <label class="block mb-2 text-sm font-medium text-gray-300">Tipo de Movimiento *</label>
@@ -93,7 +81,6 @@
                               </label>
                           </div>
                       </div>
-
                       <!-- Monto -->
                       <div>
                           <label for="input_monto" class="block mb-2 text-sm font-medium text-gray-300">Monto ($) *</label>
@@ -107,14 +94,12 @@
                           <!-- Contenedor para el error (JS le añadirá .mensaje_error_visible si falla) -->
                           <p id="error_monto" class="mensaje_error">El monto debe ser mayor a 0.</p>
                       </div>
-
                       <!-- Fecha -->
                       <div>
                           <label for="input_fecha" class="block mb-2 text-sm font-medium text-gray-300">Fecha *</label>
                           <input type="date" id="input_fecha" class="input_formulario" required>
                           <p id="error_fecha" class="mensaje_error">Por favor selecciona una fecha válida.</p>
                       </div>
-
                       <!-- Categoría -->
                       <div>
                           <label for="select_categoria" class="block mb-2 text-sm font-medium text-gray-300">Categoría *</label>
@@ -129,7 +114,6 @@
                           </select>
                           <p id="error_categoria" class="mensaje_error">Debes seleccionar una categoría.</p>
                       </div>
-
                       <!-- Cuenta -->
                       <div>
                           <label for="select_cuenta" class="block mb-2 text-sm font-medium text-gray-300">Cuenta de Origen/Destino *</label>
@@ -138,20 +122,17 @@
                               <option value="" disabled selected>Cargando cuentas...</option>
                           </select>
                       </div>
-
                       <!-- Descripción -->
                       <div>
                           <label for="input_descripcion" class="block mb-2 text-sm font-medium text-gray-300">Descripción (Opcional)</label>
                           <input type="text" id="input_descripcion" class="input_formulario" placeholder="Ej. Suscripción Netflix..." maxlength="100">
                       </div>
-
                       <!-- Botón de Submit -->
                       <button type="submit" id="btn_guardar_transaccion" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/50 font-medium rounded-lg text-sm px-5 py-3 text-center transition shadow-lg shadow-blue-500/20 mt-4">
                           Guardar Transacción
                       </button>
                   </form>
               </section>
-
               <!-- SECCIÓN DERECHA: Tabla e Historial -->
                 <section class="flex-1 bg-[#0f1523] flex flex-col lg:h-full lg:overflow-hidden min-h-[500px]">                  
                   <!-- Barra de herramientas (Buscador y Filtros) -->
@@ -163,8 +144,7 @@
                           </div>
                           <!-- JS TODO: Implementar evento 'input' para filtrar la tabla dinámicamente -->
                           <input type="text" id="input_buscar_historial" class="bg-[#151c2c] border border-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2" placeholder="Buscar por descripción...">
-                      </div>
-                      
+                      </div>    
                       <!-- Filtros -->
                       <div class="flex items-center gap-3 w-full sm:w-auto">
                           <select id="select_filtro_mes_historial" class="bg-[#151c2c] border border-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2">
@@ -174,7 +154,6 @@
                           </select>
                       </div>
                   </div>
-
                   <!-- Contenedor de la Tabla -->
                   <div class="flex-1 overflow-auto p-6">
                       <table class="w-full text-sm text-left text-gray-400">
@@ -205,7 +184,6 @@
           </div>
       </main>
   </div>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
   <script src="../js/transferencias.js"></script>
 </body>

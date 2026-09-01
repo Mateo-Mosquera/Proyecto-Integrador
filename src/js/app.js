@@ -1,5 +1,26 @@
+// PALETA DE COLORES CONSISTENTES (Colores Tailwind)
+const PALETA_COLORES = [
+    "#3b82f6", // blue-500
+    "#10b981", // emerald-500
+    "#8b5cf6", // violet-500
+    "#f59e0b", // amber-500
+    "#f43f5e", // rose-500
+    "#06b6d4", // cyan-500
+    "#84cc16", // lime-500
+    "#ec4899", // pink-500
+    "#f97316", // orange-500
+    "#6366f1"  // indigo-500
+];
+// Asigna siempre el mismo color a una categoría específica
+function obtenerColorCategoria(nombreCategoria) {
+    let hash = 0;
+    for (let i = 0; i < nombreCategoria.length; i++) {
+        hash = nombreCategoria.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    let index = Math.abs(hash) % PALETA_COLORES.length;
+    return PALETA_COLORES[index];
+}
 let transacciones = JSON.parse(localStorage.getItem("transacciones")) || [];
-
 let ingresos = 0;
 let gastos = 0;
 let graficoPastel;
@@ -74,14 +95,15 @@ function mostrarFecha() {
     });
 }
 
+// Reemplaza tu función actual por esta:
 function crearGraficoPastel() {
     let categorias = {};
     let nombres = [];
     let valores = [];
+    let colores = []; 
 
     for (let i = 0; i < transacciones.length; i++) {
         let t = transacciones[i];
-
         if (t.tipo === "gasto") {
             if (categorias[t.categoria]) {
                 categorias[t.categoria] += Number(t.monto);
@@ -94,10 +116,14 @@ function crearGraficoPastel() {
     for (let categoria in categorias) {
         nombres.push(categoria);
         valores.push(categorias[categoria]);
+        colores.push(obtenerColorCategoria(categoria)); 
     }
 
     let contenedor = document.getElementById("grafico_pastel_categorias");
+    let contenedorLeyenda = document.getElementById("lista_leyenda_categorias");
+    
     contenedor.innerHTML = "";
+    contenedorLeyenda.innerHTML = ""; 
 
     if (valores.length === 0) {
         contenedor.innerHTML = "<p class='text-gray-500'>Sin gastos registrados</p>";
@@ -112,13 +138,44 @@ function crearGraficoPastel() {
         },
         series: valores,
         labels: nombres,
+        colors: colores, // Sincroniza los colores con el gráfico
         legend: {
-            show: false
+            show: false // Ocultamos la leyenda por defecto para usar tu HTML
+        },
+        tooltip: {
+            y: { formatter: function(val) { return "$" + val.toFixed(2); } }
         }
     };
 
     graficoPastel = new ApexCharts(contenedor, opciones);
     graficoPastel.render();
+
+    // Construcción de la leyenda personalizada HTML
+    nombres.forEach((nombre, index) => {
+        let color = colores[index];
+        let valor = valores[index];
+        let porcentaje = ((valor / gastos) * 100).toFixed(1);
+        
+        contenedorLeyenda.innerHTML += `
+            <div class="flex justify-between items-center bg-[#151c2c] p-3 rounded-lg border border-gray-800 mb-2">
+                <div class="flex items-center gap-3 overflow-hidden pr-2">
+                    <span class="w-3 h-3 rounded-full flex-shrink-0" style="background-color: ${color}"></span>
+                    <span class="text-sm font-medium text-white truncate" title="${nombre}">${nombre}</span>
+                </div>
+                <div class="text-right flex-shrink-0 ml-2">
+                    <p class="text-sm font-bold text-white">$${valor.toFixed(2)}</p>
+                    <p class="text-xs text-gray-400">${porcentaje}%</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    // Volver a añadir el botón al final de la leyenda
+    contenedorLeyenda.innerHTML += `<button id="btn_ver_categorias_dinamico" class="w-full mt-4 py-2 text-sm text-gray-400 border border-gray-700 rounded-lg hover:bg-gray-800 transition">Ver todas las categorías</button>`;
+    
+    document.getElementById("btn_ver_categorias_dinamico").addEventListener("click", function() {
+        window.location.href = "./src/pages/estadisticas.html";
+    });
 }
 
 function crearGraficoLineas() {
